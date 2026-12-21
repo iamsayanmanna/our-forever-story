@@ -49,6 +49,7 @@ ending: "You make my little world a happier place. — Sayan ♡",
     photoLabel: "THE BEAUTY IN YOUR LITTLE MOMENTS",
     photoNumber: "01",
     photo: photo01,
+    photoSecond: photo02,
   },
   {
     chapter: "CHAPTER 02",
@@ -60,6 +61,7 @@ ending: "Never stop being my favourite kind of wonderful. — Sayan ♡",
     photoLabel: "EVERY LITTLE DETAIL IS LOVABLE",
     photoNumber: "02",
     photo: photo02,
+    photoSecond: photo03,
   },
   {
     chapter: "CHAPTER 03",
@@ -71,6 +73,7 @@ ending: "If I write another page, I hope you're in it. — Sayan ♡",
     photoLabel: "MY FAVOURITE KIND OF BEAUTIFUL",
     photoNumber: "03",
     photo: photo03,
+    photoSecond: photo04,
   },
 ];
 
@@ -241,12 +244,26 @@ const playMusic = async (track) => {
   const [jealousyQuestionIndex, setJealousyQuestionIndex] = useState(0);
 const [jealousyRevealed, setJealousyRevealed] = useState(false);
 const [noAttempts, setNoAttempts] = useState(0);
+const [yesAttempts, setYesAttempts] = useState(0);
+const [showFinalYes, setShowFinalYes] = useState(false);
 const [revealedReasons, setRevealedReasons] = useState(0);
 const [selectedPhoto, setSelectedPhoto] = useState(null);
 const [promiseAccepted, setPromiseAccepted] = useState(false);
 const [finalCandlesBlown, setFinalCandlesBlown] = useState(false);
 const [giftRevealed, setGiftRevealed] = useState(false);
 const [letterOpened, setLetterOpened] = useState(false);
+useEffect(() => {
+  if (currentPage !== "love-game" || loveAccepted) {
+    setShowFinalYes(false);
+    return;
+  }
+
+  const timer = setTimeout(() => {
+    setShowFinalYes(true);
+  }, 20000);
+
+  return () => clearTimeout(timer);
+}, [currentPage, loveAccepted]);
 
   const startBirthday = () => {
     setCurrentPage("birthday");
@@ -398,7 +415,7 @@ const goToPromise = () => {
 ];
 
   return (
-    <main className={`opening-page ${showCinematicIntro ? "cinematic-locked" : ""}`}>
+    <main className={`opening-page ${showCinematicIntro ? "cinematic-locked" : ""} ${currentPage === "opening" ? "opening-landing-active" : ""}`}>
       <audio ref={audioRef} loop preload="auto" />
       {showCinematicIntro && (
         <motion.div
@@ -409,10 +426,33 @@ const goToPromise = () => {
         >
           <div className="cinematic-letterbox cinematic-letterbox-top" />
           <div className="cinematic-letterbox cinematic-letterbox-bottom" />
-          <div className="cinematic-grain" />
-          <div className="cinematic-orb cinematic-orb-one" />
-          <div className="cinematic-orb cinematic-orb-two" />
-          <div className="cinematic-content">
+          
+<div className="cinematic-grain" />
+<div className="cinematic-orb cinematic-orb-one" />
+<div className="cinematic-orb cinematic-orb-two" />
+
+{/* Romantic cinematic decorations */}
+<div className="cinematic-blossom" aria-hidden="true" />
+<div className="cinematic-fairy-lights" aria-hidden="true" />
+
+<div className="cinematic-polaroids" aria-hidden="true">
+  <div className="polaroid-back">
+    <img src={photo03} alt="" />
+  </div>
+
+  <div className="polaroid-front">
+    <img src={photo01} alt="" />
+  </div>
+</div>
+
+<div className="cinematic-love-book" aria-hidden="true">
+  <span className="cinematic-book-flower">✿</span>
+  <span className="cinematic-book-pen">✒</span>
+</div>
+<div className="cinematic-petals" aria-hidden="true" />
+
+<div className="cinematic-content">
+
             <span className="cinematic-overline">A PERSONAL CINEMATIC EXPERIENCE</span>
             <div className="cinematic-heart">♡</div>
             <p className="cinematic-presents">A STORY MADE WITH LOVE</p>
@@ -436,177 +476,303 @@ const goToPromise = () => {
         </motion.div>
       )}
 
-      <div className="floating-heart heart-one">♡</div>
-      <div className="floating-heart heart-two">♥</div>
-      <div className="floating-heart heart-three">♡</div>
+      
+{currentPage === "opening" && (
+  <section className="opening-content luxury-opening">
 
-      {currentPage === "opening" && (
-        <div className="opening-content">
-          <span className="top-label">
-            A LITTLE SOMETHING FOR YOU
-          </span>
+    {/* Luxury vintage frame */}
+<div className="vintage-frame" aria-hidden="true">
+  <span className="frame-corner top-left">❧</span>
+  <span className="frame-corner top-right">❧</span>
+  <span className="frame-corner bottom-left">❧</span>
+  <span className="frame-corner bottom-right">❧</span>
+</div>
 
-          <h1>Our Forever Story</h1>
+{/* Decorative postal stamp */}
+<div className="love-postage" aria-hidden="true">
+  <div className="postage-waves">〰 〰 〰</div>
+  <div className="postage-stamp">♥</div>
+</div>
 
-          {!isOpen && (
-            <p className="subtitle">
-              A little book, a thousand feelings,
-              and one very special girl.
-            </p>
-          )}
+{/* Satin ribbon decorations */}
+<div className="satin-ribbon ribbon-left" aria-hidden="true" />
+<div className="satin-ribbon ribbon-right" aria-hidden="true" />
 
-          <div
-            className={`envelope ${isOpen ? "opened" : ""}`}
-            onClick={() => setIsOpen(true)}
-            role="button"
-            tabIndex={0}
-            aria-label="Open your gift"
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                setIsOpen(true);
-              }
-            }}
+    {/* Decorative corner flowers */}
+    <div className="opening-flower flower-top-left">✿</div>
+    <div className="opening-flower flower-bottom-right">✿</div>
+
+    {/* Floating decorations */}
+    <div className="opening-petal petal-one">❀</div>
+    <div className="opening-petal petal-two">♡</div>
+    <div className="opening-petal petal-three">❀</div>
+    <div className="opening-petal petal-four">♡</div>
+    <div className="opening-petal petal-five">✧</div>
+
+    {/* Heading */}
+    <div className="opening-heading">
+      <div className="opening-mini-divider">
+        <span>⟶</span>
+        <span>♥</span>
+        <span>⟵</span>
+      </div>
+
+      <span className="top-label">
+        A LITTLE SOMETHING FOR YOU
+      </span>
+
+      <h1>
+        Our Forever Story
+        <span className="title-heart">♡</span>
+      </h1>
+
+      {!isOpen && (
+        <p className="subtitle">
+          A little book, a thousand feelings,
+          and one very special girl.
+        </p>
+      )}
+
+      <div className="opening-heart-divider">
+        <span />
+        ♥
+        <span />
+      </div>
+    </div>
+
+    {/* Main envelope */}
+    <div
+      className={`envelope luxury-envelope ${isOpen ? "opened" : ""}`}
+      onClick={() => setIsOpen(true)}
+      role="button"
+      tabIndex={0}
+      aria-label="Open your gift"
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setIsOpen(true);
+        }
+      }}
+    >
+      <div className="envelope-back" />
+
+      <div className="letter">
+        <span className="letter-heart">♥</span>
+        <p>To my favourite person</p>
+        <h2>My Mini</h2>
+        <span className="letter-line">
+          With all my love ♡
+        </span>
+      </div>
+
+      <div className="envelope-front" />
+      <div className="envelope-flap" />
+
+      {!isOpen && (
+        <>
+          <div className="envelope-string" />
+          <div className="wax-seal">♡</div>
+          <div className="envelope-tag">For You ♡</div>
+          <div className="envelope-flower">✿</div>
+        </>
+      )}
+    </div>
+
+  
+
+    {/* CTA */}
+    {!isOpen ? (
+      <button
+        className="open-button luxury-open-button"
+        onClick={() => setIsOpen(true)}
+      >
+        OPEN YOUR GIFT <span>♡</span>
+      </button>
+    ) : (
+      <div className="welcome-message">
+        <span className="welcome-small">
+          HELLO, BEAUTIFUL!
+        </span>
+
+        <h2>Hey Mini... ❤️</h2>
+
+        <p>
+          I made a little something for you.
+          It's not just a birthday gift,
+          it's a little collection of feelings,
+          memories, silly moments and dreams.
+        </p>
+
+        <p className="welcome-ending">
+          So, are you ready to turn the pages
+          of our little story?
+        </p>
+
+        <button
+          className="open-button luxury-open-button"
+          onClick={startBirthday}
+        >
+          LET'S BEGIN <span>→</span>
+        </button>
+      </div>
+    )}
+
+    {/* Footer */}
+    <div className="opening-footer">
+      <div className="footer-divider">
+        <span />
+        <p>MADE WITH LOVE, JUST FOR YOU · 25.12.2026</p>
+        <span />
+      </div>
+
+      <div className="footer-hearts">
+        ♡ <span>♥</span> ♡
+      </div>
+    </div>
+
+  </section>
+)}
+
+
+ 
+{currentPage === "birthday" && (
+  <section className={`birthday-page ${candlesBlown ? "celebration-started" : ""}`}>
+    <div className="birthday-split">
+
+      {/* LEFT: Birthday message */}
+      <div className="birthday-copy">
+        <span className="birthday-eyebrow">
+          BEFORE WE BEGIN OUR STORY...
+        </span>
+
+        <h1 className="birthday-heading">
+          Wait, Mini!
+        </h1>
+
+        <p className="birthday-intro">
+          Before our story begins, there's one little
+          celebration that deserves all the love
+          in the world — yours.
+        </p>
+
+        <div className="birthday-decor">
+          <span>✦</span>
+          <span>♡</span>
+          <span>✦</span>
+        </div>
+
+        <h2 className="birthday-name">
+          Happy Birthday,
+          <br />
+          My Mini! <span>♥</span>
+        </h2>
+
+        <p className="birthday-message">
+          Today is all about you. Keep smiling,
+          keep shining, and never stop being
+          your wonderful self.
+        </p>
+
+        {!candlesBlown ? (
+          <button
+            className="open-button birthday-button"
+            onClick={() => setCandlesBlown(true)}
           >
-            <div className="envelope-back"></div>
-
-            <div className="letter">
-              <span className="letter-heart">♥</span>
-              <p>To my favourite person</p>
-              <h2>My Mini</h2>
-              <span className="letter-line">
-                With all my love ♡
-              </span>
-            </div>
-
-            <div className="envelope-front"></div>
-            <div className="envelope-flap"></div>
-
-            {!isOpen && <div className="wax-seal">♥</div>}
-          </div>
-
-          {!isOpen ? (
+            BLOW THE CANDLES ✨
+          </button>
+        ) : (
+          <div className="birthday-reveal">
+            <h3>YAYYY! HAPPY BIRTHDAY! 🎉</h3>
+            <p>
+              One more wish, Mini...
+              May your every little dream come true!
+            </p>
             <button
               className="open-button"
-              onClick={() => setIsOpen(true)}
+              onClick={goToBook}
             >
-              OPEN YOUR GIFT <span>♡</span>
+              LET'S CELEBRATE <span>♡</span>
             </button>
-          ) : (
-            <div className="welcome-message">
-              <span className="welcome-small">
-                HELLO, BEAUTIFUL!
+          </div>
+        )}
+
+        <p className="footer-note">
+          A SPECIAL DAY FOR A SPECIAL PERSON · 25.12.2026
+        </p>
+      </div>
+
+      {/* RIGHT: CSS 3D Birthday Cake */}
+      <div className="birthday-visual">
+
+        <div className="cake-sparkle cake-sparkle-one">✦</div>
+        <div className="cake-sparkle cake-sparkle-two">✧</div>
+        <div className="cake-sparkle cake-sparkle-three">♡</div>
+
+        <div className={`cake-area ${candlesBlown ? "cake-celebrating" : ""}`}>
+
+          {/* Candles */}
+          <div className={`cake-candles ${candlesBlown ? "candles-blown" : ""}`}>
+            {[1, 2, 3].map((candle) => (
+              <div className="candle" key={candle}>
+                {!candlesBlown && <span className="flame" />}
+                <span className="candle-wick" />
+              </div>
+            ))}
+          </div>
+
+          {/* Cake top tier */}
+          <div className="cake-tier cake-tier-top">
+            <div className="cake-top-surface">
+              <span className="cake-message-top">
+                Happy Birthday
               </span>
-
-              <h2>Hey Mini... ❤️</h2>
-
-              <p>
-                I made a little something for you.
-                It's not just a birthday gift,
-                it's a little collection of feelings,
-                memories, silly moments and dreams.
-              </p>
-
-              <p className="welcome-ending">
-                So, are you ready to turn the pages
-                of our little story?
-              </p>
-
-              <button
-                className="open-button"
-                onClick={startBirthday}
-              >
-                LET'S BEGIN <span>→</span>
-              </button>
+              <span className="cake-top-heart">♥</span>
             </div>
-          )}
+            <span className="cake-heart cake-heart-one">♥</span>
+            <span className="cake-heart cake-heart-two">♥</span>
+            <span className="cake-heart cake-heart-three">♥</span>
+          </div>
 
-          <p className="footer-note">
-            MADE WITH LOVE, JUST FOR YOU · 25.12.2026
-          </p>
+          {/* Cake bottom tier */}
+          <div className="cake-tier cake-tier-bottom">
+            <span className="cake-heart cake-bottom-heart-one">♥</span>
+            <span className="cake-heart cake-bottom-heart-two">♥</span>
+            <span className="cake-heart cake-bottom-heart-three">♥</span>
+            <span className="cake-heart cake-bottom-heart-four">♥</span>
+          </div>
+
+          <div className="cake-plate" />
         </div>
-      )}
 
-      {currentPage === "birthday" && (
-        <section className="birthday-page">
-          <span className="birthday-eyebrow">
-            BEFORE WE BEGIN OUR STORY...
-          </span>
+        <p className="cake-caption">
+          A little cake, made with lots of love ♡
+        </p>
 
-          <h1 className="birthday-heading">
-            Wait, Mini!
-          </h1>
+        {/* Celebration animation */}
+        {candlesBlown && (
+          <div className="birthday-celebration" aria-hidden="true">
+            <div className="firework-burst burst-one" />
+            <div className="firework-burst burst-two" />
+            <div className="firework-burst burst-three" />
 
-          <p className="birthday-intro">
-  Before our story begins, there's one little celebration
-  that deserves all the love in the world — yours.
-</p>
-
-          <div className="birthday-decor">
-            <span>✦</span>
-            <span>♡</span>
-            <span>✦</span>
+            {Array.from({ length: 48 }, (_, i) => (
+              <span
+                className="celebration-confetti"
+                key={i}
+                style={{
+                  "--x": `${(i * 37) % 100}%`,
+                  "--delay": `${(i % 12) * 0.07}s`,
+                  "--rotation": `${i * 47}deg`
+                }}
+              />
+            ))}
           </div>
+        )}
+      </div>
+    </div>
+  </section>
+)}
 
-          <div className="cake-area">
-            <div className={`cake-candles ${candlesBlown ? "candles-blown" : ""}`}>
-              {[1, 2, 3].map((candle) => (
-                <div className="candle" key={candle}>
-                  {!candlesBlown && (
-                    <span className="flame">🔥</span>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <div className="cake-top">
-              <span>Happy Birthday</span>
-            </div>
-            <div className="cake-middle"></div>
-            <div className="cake-bottom"></div>
-            <div className="cake-plate"></div>
-          </div>
-
-          <h2 className="birthday-name">
-            Happy Birthday,
-            <br />
-            My Mini! ❤️
-          </h2>
-
-          <p className="birthday-message">
-            Today is all about you.
-            Keep smiling, keep shining,
-            and never stop being your wonderful self.
-          </p>
-
-          {!candlesBlown ? (
-            <button
-              className="open-button birthday-button"
-              onClick={() => setCandlesBlown(true)}
-            >
-              BLOW THE CANDLES ✨
-            </button>
-          ) : (
-            <div className="birthday-reveal">
-              <h3>YAYYY! 🎉</h3>
-              <p>
-                One more wish, Mini...
-                May your every little dream come true!
-              </p>
-
-              <button
-                className="open-button"
-                onClick={goToBook}
-              >
-                LET'S CELEBRATE <span>♡</span>
-              </button>
-            </div>
-          )}
-
-          <p className="footer-note">
-            A SPECIAL DAY FOR A SPECIAL PERSON · 25.12.2026
-          </p>
-        </section>
-      )}
 
       {currentPage === "book" && (
         <section className="book-section">
@@ -624,59 +790,69 @@ const goToPromise = () => {
           </div>
 
           <div className="book-stage" key={bookIndex}>
-            <div className="book-spread">
+            
+<div className="book-spread">
 
-              {/* LEFT PAGE: PHOTO */}
-              <div className="book-page left-page">
-                <span className="page-number">
-                  {activeBook.photoNumber}
-                </span>
+  {/* LEFT PAGE: TWO PHOTOS */}
+  <div className="book-page left-page">
+    <span className="page-number">
+      {activeBook.photoNumber}
+    </span>
 
-                <div className="photo-frame">
-                  <img
-  src={activeBook.photo}
-  alt={activeBook.photoLabel}
-  className="memory-photo"
-/>
-                </div>
+    <div className="book-photo-pair">
+      <div className="photo-frame">
+        <img
+          src={activeBook.photo}
+          alt={`${activeBook.photoLabel} - Photo 1`}
+          className="memory-photo"
+        />
+      </div>
 
-                <p className="photo-caption">
-                  {activeBook.photoLabel}
-                </p>
+      <div className="photo-frame second-photo-frame">
+        <img
+          src={activeBook.photoSecond}
+          alt={`${activeBook.photoLabel} - Photo 2`}
+          className="memory-photo"
+        />
+      </div>
+    </div>
 
-                <span className="page-flower">✿</span>
-              </div>
+    <p className="photo-caption">
+      {activeBook.photoLabel}
+    </p>
+  </div>
 
-              {/* RIGHT PAGE: LETTER */}
-              <div className="book-page right-page">
-                <span className="chapter-label">
-                  {activeBook.chapter}
-                </span>
+  {/* RIGHT PAGE: LOVE LETTER */}
+  <div className="book-page right-page">
+    <span className="chapter-label">
+      {activeBook.chapter}
+    </span>
 
-                <h2>{activeBook.title}</h2>
+    <h2>{activeBook.title}</h2>
 
-                <p className="book-subtitle">
-                  {activeBook.subtitle}
-                </p>
+    <p className="book-subtitle">
+      {activeBook.subtitle}
+    </p>
 
-                <div className="book-divider">
-                  <span>♡</span>
-                </div>
+    <div className="book-divider">
+      <span>♡</span>
+    </div>
 
-                <p className="book-message">
-                  {activeBook.message}
-                </p>
+    <p className="book-message">
+      {activeBook.message}
+    </p>
 
-                <p className="book-ending">
-                  {activeBook.ending}
-                </p>
+    <p className="book-ending">
+      {activeBook.ending}
+    </p>
 
-                <span className="page-number right-number">
-                  {String(bookIndex + 1).padStart(2, "0")}
-                </span>
-              </div>
+    <span className="page-number right-number">
+      {String(bookIndex + 1).padStart(2, "0")}
+    </span>
+  </div>
 
-            </div>
+</div>
+
           </div>
 
           <div className="book-navigation">
@@ -723,96 +899,179 @@ const goToPromise = () => {
         </section>
       )}
 
-            {currentPage === "love-game" && (
-        <section className="love-game-page">
-          <span className="birthday-eyebrow">
-            A VERY IMPORTANT QUESTION
-          </span>
+            
+{currentPage === "love-game" && (
+  <motion.section
+    className="love-game-page"
+    initial={{ opacity: 0, scale: 0.96 }}
+    animate={{ opacity: 1, scale: 1 }}
+    transition={{ duration: 0.65 }}
+  >
+    <span className="birthday-eyebrow">
+      A VERY IMPORTANT QUESTION
+    </span>
 
-          {!loveAccepted ? (
-            <>
-              <div className="love-game-heart">♡</div>
+    {!loveAccepted ? (
+      <>
+        <motion.div
+          className="love-game-heart"
+          animate={{ scale: [1, 1.13, 1], rotate: [0, 7, -7, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          ♡
+        </motion.div>
 
-              <h1>Mini, Tell Me...</h1>
+        <span className="love-game-kicker">
+          OFFICIAL MINI LOVE TEST · QUESTION 01
+        </span>
 
-              <p className="love-game-question">
-                Do you really love me? 🥺
-              </p>
+        <h1>Mini, Tell Me...</h1>
 
-              <p className="love-game-subtitle">
-                Think carefully... because your answer
-                will decide my next smile! 
-              </p>
+        <p className="love-game-question">
+          Do you really love me? 🥺
+        </p>
 
-              <div className="love-game-buttons">
-                <button
-                  className="love-yes-button"
-                  onClick={() => setLoveAccepted(true)}
-                >
-                  YES, OF COURSE! ❤️
-                </button>
+        <p className="love-game-subtitle">
+          Choose wisely, madam. Your boyfriend is waiting
+          for the most important answer of his life! 😂
+        </p>
 
-                <button
-                  className="love-no-button"
-                  style={{
-                    transform: `translate(
-                      ${noAttempts % 2 === 0 ? 65 : -65}px,
-                      ${noAttempts % 3 === 0 ? -35 : 35}px
-                    )`,
-                  }}
-                  onMouseEnter={() =>
-                    setNoAttempts((old) => old + 1)
-                  }
-                  onTouchStart={() =>
-                    setNoAttempts((old) => old + 1)
-                  }
-                >
-                  NO 🙈
-                </button>
-              </div>
+        
+<div className="love-game-buttons">
 
-              <p className="love-game-hint">
-                Psst... I think the NO button is a little shy! 😂
-              </p>
-            </>
-          ) : (
-            <div className="love-success">
-              <div className="love-game-heart">♥</div>
+  <button
+    className="love-yes-button"
+    style={{
+      transform: `translate(
+        ${[0, 85, -90, 65, -65, 110, -110][yesAttempts % 7]}px,
+        ${[0, -55, 55, 70, -65, 25, -30][yesAttempts % 7]}px
+      ) rotate(${[0, 9, -9, 12, -8, 10, -12][yesAttempts % 7]}deg)`
+    }}
+    onMouseEnter={() => setYesAttempts(v => v + 1)}
+    onTouchStart={() => setYesAttempts(v => v + 1)}
+    onClick={() => setYesAttempts(v => v + 1)}
+  >
+    YES, OBVIOUSLY! ❤️
+  </button>
 
-              <h1>I KNEW IT! ❤️</h1>
+  <button
+    className="love-no-button"
+    style={{
+      transform: `translate(
+        ${[0, 90, -85, 65, -55, 105, -100, 20][noAttempts % 8]}px,
+        ${[0, -45, 45, 65, -70, 25, -20, 75][noAttempts % 8]}px
+      ) rotate(${[0, 8, -9, 12, -6, 10, -12, 5][noAttempts % 8]}deg)`
+    }}
+    onMouseEnter={() => setNoAttempts(v => v + 1)}
+    onTouchStart={() => setNoAttempts(v => v + 1)}
+  >
+    {[
+      "NO 🙈", "CATCH ME! 😜", "TOO SLOW! 😂",
+      "NOPE! 🏃‍♀️", "NICE TRY! 🤭",
+      "NOT TODAY! 💨", "ALMOST! 🙈", "BYE BYE! 😂"
+    ][noAttempts % 8]}
+  </button>
 
-              <p>
-                Hehehe! I already knew your answer, Mini.
-              </p>
+  {showFinalYes && (
+    <motion.div
+      className="final-yes-guide"
+      initial={{ opacity: 0, x: 80, scale: 0.7 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ type: "spring", stiffness: 100 }}
+    >
+      <div className="final-yes-arrow">
+        MINI, CLICK HERE! ➜
+      </div>
 
-              <p>
-                But hearing it from you makes me smile
-                a little extra.
-              </p>
+      <button
+        className="final-yes-button"
+        onClick={() => setLoveAccepted(true)}
+      >
+        YES! NOW GIVE ME A HUG! 🤗❤️
+      </button>
+    </motion.div>
+  )}
 
-              <h2>You're my favourite notification. ♡</h2>
-
-              <p className="love-success-ending">
-                Now, let's turn another page of our story...
-              </p>
-
-              <button
-  className="open-button"
-onClick={goToJealousy}
->
-  LET'S TEST YOUR JEALOUSY →
-</button>
-
-            </div>
-          )}
-
-          <p className="footer-note">
-            ONE QUESTION, A THOUSAND SMILES · SAYAN ❤️
-          </p>
-        </section>
-      )}
+</div>
 
 
+        <motion.p
+          className="love-game-hint"
+          key={noAttempts}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          {[
+            "Psst... the NO button is feeling shy! 🙈",
+            "Mini, even the button knows the answer! 😂",
+            "Your NO button needs a running coach! 🏃",
+            "Sayan is watching that button suspiciously! 👀",
+            "Madam, please stop chasing the poor button! 🤣",
+            "This button has officially resigned! 😭",
+            "One YES would make someone's day! ❤️",
+            "The NO button says: I cannot do this! 😂",
+          ][noAttempts % 8]}
+        </motion.p>
+
+        <div className="love-game-progress">
+          <span>LOVE LEVEL</span>
+          <div>
+            <span />
+          </div>
+          <span>100% WAITING FOR YES ❤️</span>
+        </div>
+      </>
+    ) : (
+      <motion.div
+        className="love-success"
+        initial={{ opacity: 0, scale: 0.75, y: 25 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ type: "spring", stiffness: 150, damping: 12 }}
+      >
+        <div className="love-celebration-hearts" aria-hidden="true">
+          {Array.from({ length: 18 }, (_, i) => (
+            <span key={i}>❤️</span>
+          ))}
+        </div>
+
+        <div className="love-game-heart">♥</div>
+
+        <span className="love-game-kicker">
+          ANSWER ACCEPTED · FOREVER APPROVED
+        </span>
+
+        <h1>HA! I KNEW IT! ❤️</h1>
+
+        <p>
+          Hehehe! Mini finally admitted it! 🤭
+        </p>
+
+        <p>
+          Screenshot this moment. It's official:
+          Sayan is your favourite headache! 😂
+        </p>
+
+        <h2>You're my favourite notification. ♡</h2>
+
+        <p className="love-success-ending">
+          And you're my favourite person, Mini.
+          Now let's continue our little adventure...
+        </p>
+
+        <button
+          className="open-button"
+          onClick={goToJealousy}
+        >
+          LET'S TEST YOUR JEALOUSY →
+        </button>
+      </motion.div>
+    )}
+
+    <p className="footer-note">
+      ONE QUESTION, A THOUSAND SMILES · SAYAN ❤️
+    </p>
+  </motion.section>
+)}
 
 
 {currentPage === "jealousy-test" && (
@@ -1218,7 +1477,7 @@ onClick={goToJealousy}
         <h2>Here's to Our New Beginning!</h2>
 
         <p>
-          1 January 2027 — a date to remember,
+          1st January 2027 — a date to remember,
           a new chapter to write, and countless
           little moments waiting ahead.
         </p>
@@ -1261,18 +1520,64 @@ onClick={goToJealousy}
 
     {!finalCandlesBlown ? (
       <>
-        <div className="final-cake">
-          <div className="final-candles">
-            <span>🕯️</span>
-            <span>🕯️</span>
-            <span>🕯️</span>
-          </div>
+       
+<div className="final-cake">
+  {/* Candle arrangement */}
+  <div className="final-candles">
+    {[1, 2, 3, 4, 5].map((candle) => (
+      <span className="final-candle" key={candle}>
+        <i className="final-flame" />
+        <i className="final-wick" />
+      </span>
+    ))}
+  </div>
 
-          <div className="final-cake-top">Mini</div>
-          <div className="final-cake-middle"></div>
-          <div className="final-cake-bottom"></div>
-          <div className="final-cake-plate"></div>
-        </div>
+  {/* Top tier */}
+  <div className="final-tier final-tier-top">
+    <div className="final-tier-top-surface">
+      <span className="final-cake-name">Mini</span>
+      <span className="final-cake-flower">🌹</span>
+    </div>
+    <div className="final-frosting-drips" />
+    <div className="final-pearl-row" />
+  </div>
+
+  {/* Middle tier */}
+  <div className="final-tier final-tier-middle">
+    <div className="final-tier-decoration">
+      <span>🌸</span>
+      <span>♡</span>
+      <span>🌸</span>
+    </div>
+    <div className="final-frosting-drips" />
+    <div className="final-pearl-row" />
+  </div>
+
+  {/* Bottom tier */}
+  <div className="final-tier final-tier-bottom">
+    <div className="final-tier-decoration">
+      <span>🌹</span>
+      <span>♡</span>
+      <span>🌹</span>
+    </div>
+    <div className="final-frosting-drips" />
+    <div className="final-pearl-row" />
+  </div>
+
+  {/* Cake stand */}
+  <div className="final-cake-plate">
+    <div className="final-plate-top" />
+    <div className="final-plate-stem" />
+    <div className="final-plate-base" />
+  </div>
+
+  {/* Decorative sparkles */}
+  <span className="cake-glitter glitter-one">✦</span>
+  <span className="cake-glitter glitter-two">✧</span>
+  <span className="cake-glitter glitter-three">✦</span>
+  <span className="cake-glitter glitter-four">✧</span>
+</div>
+
 
         <h2>Make a Wish!</h2>
 
