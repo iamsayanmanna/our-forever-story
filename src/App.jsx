@@ -60,8 +60,8 @@ ending: "You make my little world a happier place. — Sayan ♡",
 ending: "Never stop being my favourite kind of wonderful. — Sayan ♡",
     photoLabel: "EVERY LITTLE DETAIL IS LOVABLE",
     photoNumber: "02",
-    photo: photo02,
-    photoSecond: photo03,
+    photo: photo03,
+    photoSecond: photo09,
   },
   {
     chapter: "CHAPTER 03",
@@ -72,8 +72,8 @@ ending: "Never stop being my favourite kind of wonderful. — Sayan ♡",
 ending: "If I write another page, I hope you're in it. — Sayan ♡",
     photoLabel: "MY FAVOURITE KIND OF BEAUTIFUL",
     photoNumber: "03",
-    photo: photo03,
-    photoSecond: photo04,
+    photo: photo05,
+    photoSecond: photo12,
   },
 ];
 
@@ -799,28 +799,30 @@ const goToPromise = () => {
       {activeBook.photoNumber}
     </span>
 
-    <div className="book-photo-pair">
-      <div className="photo-frame">
-        <img
-          src={activeBook.photo}
-          alt={`${activeBook.photoLabel} - Photo 1`}
-          className="memory-photo"
-        />
-      </div>
-
-      <div className="photo-frame second-photo-frame">
-        <img
-          src={activeBook.photoSecond}
-          alt={`${activeBook.photoLabel} - Photo 2`}
-          className="memory-photo"
-        />
-      </div>
+    <div className="book-photo-layout">
+  <div className="book-photo-pair">
+    <div className="photo-frame">
+      <img
+        src={activeBook.photo}
+        alt="Mini memory photo 1"
+        className="memory-photo"
+      />
     </div>
 
-    <p className="photo-caption">
-      {activeBook.photoLabel}
-    </p>
+    <div className="photo-frame second-photo-frame">
+      <img
+        src={activeBook.photoSecond}
+        alt="Mini memory photo 2"
+        className="memory-photo"
+      />
+    </div>
   </div>
+
+  <p className="book-photo-line">
+    A little piece of forever ♡
+  </p>
+</div>
+</div>
 
   {/* RIGHT PAGE: LOVE LETTER */}
   <div className="book-page right-page">
