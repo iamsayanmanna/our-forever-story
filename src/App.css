@@ -8403,3 +8403,195 @@ body:has(.book-section) {
   font-style: italic !important;
   font-weight: 500 !important;
 }
+
+
+
+
+
+/* =========================================
+   MOBILE BIRTHDAY PAGE — CUSTOM ELEMENT ORDER
+   Desktop layout remains unchanged
+========================================= */
+
+@media (max-width: 650px) {
+
+  .birthday-split {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  /* Allow birthday content to be reordered */
+  .birthday-copy {
+    display: contents;
+  }
+
+  /* 1. Before we begin */
+  .birthday-copy > .birthday-eyebrow {
+    order: 1;
+  }
+
+  /* 2. Wait, Mini! */
+  .birthday-copy > .birthday-heading {
+    order: 2;
+  }
+
+  /* 3. Intro paragraph */
+  .birthday-copy > .birthday-intro {
+    order: 3;
+  }
+
+  /* 4. Decorative icons */
+  .birthday-copy > .birthday-decor {
+    order: 4;
+  }
+
+  /* 5. Happy Birthday, My Mini */
+  .birthday-copy > .birthday-name {
+    order: 5;
+  }
+
+  /* 6. Birthday message */
+  .birthday-copy > .birthday-message {
+    order: 6;
+  }
+
+  /* 7. Cake and its caption */
+  .birthday-visual {
+    order: 7;
+  }
+
+  /* 8. Blow the candles button / reveal */
+  .birthday-copy > .birthday-button,
+  .birthday-copy > .birthday-reveal {
+    order: 8;
+  }
+
+  /* 9. Special day footer */
+  .birthday-copy > .footer-note {
+    order: 9;
+  }
+}
+
+
+
+
+
+
+
+/* =========================================
+   FINAL MOBILE BIRTHDAY LAYOUT FIX
+========================================= */
+
+@media (max-width: 650px) {
+
+  /* Reduce unnecessary empty space */
+  .birthday-visual {
+    height: 310px !important;
+    min-height: 310px !important;
+    justify-content: flex-start !important;
+    overflow: visible !important;
+  }
+
+  /* Cake positioning */
+  .cake-area {
+    position: relative;
+    width: min(100%, 390px) !important;
+    height: 360px !important;
+    margin: 0 auto !important;
+    transform: scale(.82) !important;
+    transform-origin: top center !important;
+    overflow: visible !important;
+  }
+
+  /* Candle bases should sit on the top cake surface */
+  .cake-candles {
+    position: absolute !important;
+    top: -65px !important;
+    left: 50% !important;
+    width: 43% !important;
+    transform: translateX(-50%) !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-end !important;
+    z-index: 10 !important;
+  }
+
+  .candle {
+    width: 19px !important;
+    height: 105px !important;
+  }
+
+  /* Remove extra decorative heart outside the cake */
+  .cake-sparkle-three {
+    display: none !important;
+  }
+
+  /* Caption close to cake */
+  .cake-caption {
+    position: relative;
+    z-index: 2;
+    margin-top: -65px !important;
+    padding: 0 5px;
+    line-height: 1.4;
+  }
+
+  /* Button just below caption */
+  .birthday-copy > .birthday-button,
+  .birthday-copy > .birthday-reveal {
+    margin-top: 12px !important;
+    position: relative;
+    z-index: 3;
+  }
+
+  /* Footer spacing */
+  .birthday-copy > .footer-note {
+    margin-top: 18px !important;
+  }
+}
+
+@media (max-width: 390px) {
+
+  .birthday-visual {
+    height: 285px !important;
+    min-height: 285px !important;
+  }
+
+  .cake-area {
+    transform: scale(.72) !important;
+    transform-origin: top center !important;
+  }
+
+  .cake-caption {
+    margin-top: -80px !important;
+  }
+}
+
+
+/* FIX: Keep mobile candles away from birthday text */
+
+@media (max-width: 650px) {
+
+  .cake-candles {
+    top: -35px !important;
+    z-index: 10 !important;
+  }
+
+  .candle {
+    height: 75px !important;
+  }
+
+  .flame {
+    top: -30px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .cake-candles {
+    top: -35px !important;
+  }
+
+  .candle {
+    height: 75px !important;
+  }
+}
