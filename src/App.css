@@ -9365,3 +9365,155 @@ body:has(.book-section) {
     overflow: visible !important;
   }
 }
+
+
+
+/* Mobile Responsive — Clean Polish */
+@media (max-width: 750px) {
+  .book-section {
+    height: auto !important;
+    min-height: 100svh !important;
+    padding: 18px 12px 24px !important;
+  }
+
+  .book-spread {
+    grid-template-columns: 1fr !important;
+    height: auto !important;
+  }
+
+  .book-page.left-page {
+    min-height: 455px !important;
+    border-radius: 8px 8px 0 0 !important;
+    border-right: 1px solid #e4d3c0 !important;
+    box-shadow: inset 0 -18px 24px -10px rgba(96, 58, 52, 0.12) !important;
+  }
+
+  /* First Polaroid — edge theke ektu bhetore jate tape na kate */
+  .book-photo-pair .photo-frame:first-child {
+    top: 7% !important;
+    left: 7% !important;
+    width: 55% !important;
+    height: 62% !important;
+    padding: 8px 8px 28px !important;
+  }
+
+  /* Second Polaroid */
+  .book-photo-pair .second-photo-frame {
+    bottom: 10% !important;
+    right: 7% !important;
+    width: 53% !important;
+    height: 58% !important;
+    padding: 8px 8px 28px !important;
+  }
+
+  /* Mobile-e tape ektu chhoto jate ekdom na kate */
+  .book-photo-pair .photo-frame:first-child::before {
+    width: 58px !important;
+    height: 18px !important;
+    top: -9px !important;
+    left: -8px !important;
+  }
+
+  .book-photo-pair .second-photo-frame::before {
+    width: 58px !important;
+    height: 18px !important;
+    top: -9px !important;
+    right: -8px !important;
+  }
+
+  /* Note strip — 01 theke ektu upore, ekdom clean */
+  .book-photo-line {
+    bottom: 34px !important;
+    left: 16px !important;
+    max-width: 44% !important;
+    font-size: 18px !important;
+    padding: 6px 12px !important;
+    transform: rotate(-3deg) !important;
+  }
+
+  /* Page number ekdom niche bamdike safe space-e */
+  .book-page.left-page .page-number {
+    bottom: 8px !important;
+    left: 16px !important;
+    font-size: 10px !important;
+  }
+
+  .book-page.right-page {
+    border-radius: 0 0 8px 8px !important;
+    padding: 24px 18px 36px !important;
+    overflow: visible !important;
+    box-shadow: inset 0 18px 24px -12px rgba(96, 58, 52, 0.1) !important;
+  }
+}
+
+
+/* =====================================================
+   MOBILE OVERLAP FINAL FIX — COMPACT HEIGHT & CLEAN
+===================================================== */
+@media (max-width: 750px) {
+  .book-page.left-page {
+    min-height: 410px !important;
+  }
+
+  /* Prothom chhobi — compact, upore bamdike */
+  .book-photo-pair .photo-frame:first-child {
+    top: 6% !important;
+    left: 4.5% !important;
+    width: 49% !important;
+    height: 60% !important;
+    padding: 7px 7px 24px !important;
+    transform: rotate(-3.5deg) !important;
+    box-shadow:
+      0 4px 10px rgba(72, 38, 46, 0.08),
+      0 14px 26px rgba(72, 38, 46, 0.16) !important;
+  }
+
+  /* Ditiyo chhobi — niche dandike, kono mukh dhakbe na */
+  .book-photo-pair .second-photo-frame {
+    bottom: 6% !important;
+    right: 4.5% !important;
+    width: 48% !important;
+    height: 58% !important;
+    padding: 7px 7px 24px !important;
+    transform: rotate(3.5deg) !important;
+    box-shadow:
+      0 6px 14px rgba(72, 38, 46, 0.1),
+      0 16px 30px rgba(72, 38, 46, 0.2) !important;
+  }
+
+  /* Tape-gulo border theke safe distance-e */
+  .book-photo-pair .photo-frame:first-child::before {
+    width: 48px !important;
+    height: 15px !important;
+    top: -7px !important;
+    left: -4px !important;
+  }
+
+  .book-photo-pair .second-photo-frame::before {
+    width: 48px !important;
+    height: 15px !important;
+    top: -7px !important;
+    right: -4px !important;
+  }
+
+  /* Note strip — niche bamdiker faka jaygay */
+  .book-photo-line {
+    bottom: 36px !important;
+    left: 14px !important;
+    max-width: 38% !important;
+    font-size: 16px !important;
+    line-height: 1.2 !important;
+    padding: 6px 10px !important;
+    transform: rotate(-3.5deg) !important;
+    border: 1px dashed rgba(182, 118, 134, 0.55) !important;
+    box-shadow:
+      0 6px 14px rgba(90, 48, 58, 0.14),
+      inset 0 0 10px rgba(235, 210, 195, 0.3) !important;
+  }
+
+  .book-page.left-page .page-number {
+    bottom: 10px !important;
+    left: 16px !important;
+    font-size: 10px !important;
+  }
+}
